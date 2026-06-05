@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# oma:summary=Creates a new Oma migration named after the unix timestamp of the last commit.
+
+cd ~/oma
+migration_file="$HOME/oma/migrations/$(git log -1 --format=%cd --date=unix).sh"
+touch $migration_file
+
+if [[ $1 != "--no-edit" ]]; then
+  nvim $migration_file
+fi
+
+echo $migration_file

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# oma:summary=Reload mako configuration (used by the Oma theme switching).
+
+makoctl reload

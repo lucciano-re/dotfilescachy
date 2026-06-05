@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# oma:summary=Install the ONCE service, enable its background service, and launch the TUI.
+# oma:requires-sudo=true
+
+echo "Installing ONCE..."
+oma-pkg-add once-bin
+
+echo "Enabling ONCE background service..."
+sudo systemctl enable --now once-background.service
+
+echo -e "\nLaunching ONCE..."
+once

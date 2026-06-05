@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# oma:summary=Shut down after closing application windows
+# oma:examples=oma shutdown | oma system shutdown
+# oma:aliases=oma shutdown
+
+oma-state clear re*-required
+
+# Schedule the shutdown to happen after closing windows (detached from terminal)
+nohup bash -c "sleep 2 && systemctl poweroff --no-wall" >/dev/null 2>&1 &
+
+# Now close all windows
+oma-hyprland-window-close-all
+sleep 1 # Allow apps like Chrome to shutdown correctly

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# oma:summary=Detect ASUS Zenbook UX5406AA series laptops on Intel Panther Lake.
+
+oma-hw-match "ux5406aa" && oma-hw-intel-ptl

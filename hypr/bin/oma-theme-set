@@ -1,0 +1,76 @@
+#!/bin/bash
+
+# oma:summary=Apply an Oma theme
+# oma:args=<theme-name>
+# oma:examples=oma theme list | oma theme set "Tokyo Night"
+
+if [[ -z $1 ]]; then
+  echo "Usage: oma-theme-set <theme-name>"
+  exit 1
+fi
+
+CURRENT_THEME_PATH="$HOME/.config/oma/current/theme"
+NEXT_THEME_PATH="$HOME/.config/oma/current/next-theme"
+USER_THEMES_PATH="$HOME/.config/oma/themes"
+OMA_THEMES_PATH="$OMA_PATH/themes"
+
+THEME_NAME=$(echo "$1" | sed -E 's/<[^>]+>//g' | tr '[:upper:]' '[:lower:]' | tr ' ' '-')
+
+if [[ ! -d $OMA_THEMES_PATH/$THEME_NAME ]] && [[ ! -d $USER_THEMES_PATH/$THEME_NAME ]]; then
+  echo "Theme '$THEME_NAME' does not exist"
+  exit 1
+fi
+
+# Setup clean next theme directory (for atomic theme config swapping)
+rm -rf "$NEXT_THEME_PATH"
+mkdir -p "$NEXT_THEME_PATH"
+
+# Copy official theme first, then overlay user customizations on top
+cp -r "$OMA_THEMES_PATH/$THEME_NAME/"* "$NEXT_THEME_PATH/" 2>/dev/null
+cp -r "$USER_THEMES_PATH/$THEME_NAME/"* "$NEXT_THEME_PATH/" 2>/dev/null
+
+# Generate colors.toml from alacritty.toml if theme is missing colors.toml
+if [[ ! -f $NEXT_THEME_PATH/colors.toml && -f $NEXT_THEME_PATH/alacritty.toml ]]; then
+  oma-theme-colors-from-alacritty "$NEXT_THEME_PATH"
+fi
+
+# Generate dynamic configs
+oma-theme-set-templates
+
+# Swap next theme in as current
+rm -rf "$CURRENT_THEME_PATH"
+mv "$NEXT_THEME_PATH" "$CURRENT_THEME_PATH"
+
+# Store theme name for reference
+echo "$THEME_NAME" >"$HOME/.config/oma/current/theme.name"
+
+# Change background with theme
+if [[ $OMA_THEME_SKIP_BACKGROUND != "1" ]]; then
+  oma-theme-bg-next
+fi
+
+# Restart components to apply new theme
+if pgrep -x waybar >/dev/null; then
+  oma-restart-waybar
+fi
+oma-restart-swayosd
+oma-restart-terminal
+oma-restart-hyprctl
+oma-restart-btop
+oma-restart-opencode
+oma-restart-mako
+oma-restart-helix
+
+# Change app-specific themes
+oma-theme-set-foot
+oma-theme-set-gnome
+oma-theme-set-browser
+oma-theme-set-vscode
+oma-theme-set-obsidian
+oma-theme-set-keyboard
+
+# Call hook on theme set
+oma-hook theme-set "$THEME_NAME" >/dev/null
+
+# Warm the background selector cache after the theme is applied, off the critical path.
+oma-theme-bg-cache >/dev/null 2>&1 &

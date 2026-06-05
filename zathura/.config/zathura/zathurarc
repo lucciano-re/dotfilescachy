@@ -1,0 +1,46 @@
+# ~/.config/zathura/zathurarc
+
+# --- Ajustes Generales ---
+# Abrir el PDF ajustado al ancho de la ventana
+set adjust-open "width"
+
+# Soporte para portapapeles (Crucial en Wayland para copiar texto)
+set selection-clipboard "clipboard"
+
+# Scroll suave y velocidad
+set scroll-page-aware "true"
+set scroll-full-overlap 0.01
+set scroll-step 50
+
+# --- Modo Oscuro (Recolor) ---
+# Invertir colores por defecto (fondo oscuro, texto claro)
+set recolor "true"
+# Mantener el tono de las imágenes para que no se vean como negativos
+set recolor-keephue "true"
+
+# --- Apariencia y Colores ---
+# Ocultar la barra de estado por defecto (se muestra con Ctrl+n)
+set optionsbar-typesetting "false"
+set statusbar-home-tilde "true"
+
+# Colores (Ejemplo: Tema oscuro sutil)
+set default-bg                  "#1E1E2E"
+set default-fg                  "#CDD6F4"
+set statusbar-bg                "#181825"
+set statusbar-fg                "#CDD6F4"
+set inputbar-bg                 "#181825"
+set inputbar-fg                 "#CDD6F4"
+set notification-bg             "#181825"
+set notification-fg             "#CDD6F4"
+set notification-error-bg       "#F38BA8"
+set notification-error-fg       "#1E1E2E"
+set notification-warning-bg     "#F9E2AF"
+set notification-warning-fg     "#1E1E2E"
+
+# Colores de búsqueda
+set highlight-color             "#F9E2AF"
+set highlight-active-color      "#F38BA8"
+
+# Color del modo recolor (Fondo oscuro, texto claro)
+set recolor-lightcolor          "#1E1E2E"
+set recolor-darkcolor           "#CDD6F4"

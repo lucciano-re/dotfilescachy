@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# oma:summary=Detect ASUS ExpertBook B9406 series laptops on Intel Panther Lake.
+
+oma-hw-match "B9406" && oma-hw-intel-ptl

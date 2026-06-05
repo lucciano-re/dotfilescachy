@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# oma:summary=Reinstall the stable Oma source directory from git
+
+set -e
+
+# Reinstall the Oma configuration directory from the git source.
+
+git clone --depth=1 --branch master "https://github.com/basecamp/oma.git" ~/oma-new >/dev/null
+mv $OMA_PATH ~/oma-old
+mv ~/oma-new $OMA_PATH

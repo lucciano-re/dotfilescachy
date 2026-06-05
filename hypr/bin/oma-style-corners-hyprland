@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# oma:summary=Set or toggle shape of Hyprland window corners
+# oma:args=[toggle|sharp|round]
+# oma:examples=oma style corners hyprland toggle | oma style corners hyprland round | oma style corners hyprland sharp
+
+case "${1:-toggle}" in
+  round) set -- on ;;
+  sharp) set -- off ;;
+  toggle) ;;
+  *)
+    echo "Usage: oma-style-corners-hyprland [toggle|sharp|round]"
+    exit 1
+    ;;
+esac
+
+oma-hyprland-toggle rounded-corners "$1"

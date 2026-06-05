@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# oma:summary=Print the installed Oma version
+
+cat $OMA_PATH/version

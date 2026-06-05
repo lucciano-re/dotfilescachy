@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# oma:summary=Launch a TUI or focus an existing terminal window for it
+# oma:args=<command> [args...]
+
+APP_ID="org.oma.$(basename "$1")"
+LAUNCH_COMMAND="oma-launch-tui $@"
+
+exec oma-launch-or-focus "$APP_ID" "$LAUNCH_COMMAND"

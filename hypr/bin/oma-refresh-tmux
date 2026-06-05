@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# oma:summary=Overwrite the user tmux config with the Oma default and reload tmux.
+
+oma-refresh-config tmux/tmux.conf
+oma-restart-tmux

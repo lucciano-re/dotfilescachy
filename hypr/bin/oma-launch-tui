@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# oma:summary=Launch a TUI command in the default terminal with Oma styling
+# oma:args=<command> [args...]
+
+exec setsid uwsm-app -- xdg-terminal-exec --app-id=org.oma.$(basename $1) -e "$1" "${@:2}"

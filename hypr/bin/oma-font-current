@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# oma:summary=Show current monospace font
+# oma:examples=oma font current
+
+grep -oP 'font-family:\s*["'\'']?\K[^;"'\'']+' ~/.config/waybar/style.css | head -n1

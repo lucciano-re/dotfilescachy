@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# oma:summary=Refresh the SDDM theme from default
+# oma:requires-sudo=true
+
+sudo rm -rf /usr/share/sddm/themes/oma
+sudo cp -r $OMA_PATH/default/sddm/oma /usr/share/sddm/themes/oma

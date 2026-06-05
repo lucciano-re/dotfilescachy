@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# oma:summary=Toggle Waybar visibility
+# oma:examples=oma toggle waybar
+
+oma-toggle waybar-off
+
+if pgrep -x waybar >/dev/null; then
+  pkill -x waybar
+else
+  uwsm-app -- waybar >/dev/null 2>&1 &
+fi

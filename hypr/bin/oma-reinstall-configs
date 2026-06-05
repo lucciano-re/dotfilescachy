@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# oma:summary=Reset all Oma user configs to the defaults
+# oma:requires-sudo=true
+
+set -e
+
+# Overwrite all user configs with the Oma defaults.
+
+if (( EUID == 0 )); then
+  echo "Error: This script should not be run as root"
+  exit 1
+fi
+
+echo "Resetting all Oma configs"
+cp -R ~/oma/config/* ~/.config/
+cp ~/oma/default/bashrc ~/.bashrc
+echo '[[ -f ~/.bashrc ]] && . ~/.bashrc' | tee ~/.bash_profile >/dev/null
+
+$(bash $OMA_PATH/install/config/theme.sh)
+
+oma-refresh-limine
+oma-refresh-plymouth
+oma-nvim-setup

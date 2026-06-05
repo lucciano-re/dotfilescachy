@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# oma:summary=Edit, set, or reset About branding
+# oma:group=branding
+# oma:name=about
+# oma:args=<image|text|reset>
+# oma:examples=oma branding about image | oma branding about text | oma branding about reset
+
+set -euo pipefail
+
+SOURCE_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}"
+
+case "${1:-}" in
+image)
+  image=$(oma-menu-file "Pick png/svg from $SOURCE_DIR" "${SOURCE_DIR}" "svg png")
+  if [[ -n $image ]] && oma-transcode-ascii "$image" ~/.config/oma/branding/about.txt --width 54 --height 26; then
+    oma-launch-about >/dev/null 2>&1
+  fi
+  ;;
+text)
+  oma-launch-editor ~/.config/oma/branding/about.txt >/dev/null 2>&1 && oma-launch-about >/dev/null 2>&1
+  ;;
+reset)
+  cp "$OMA_PATH/icon.txt" ~/.config/oma/branding/about.txt && oma-launch-about >/dev/null 2>&1
+  ;;
+*)
+  echo "Usage: oma-branding-about <image|text|reset>" >&2
+  exit 1
+  ;;
+esac

@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# oma:summary=Overwrite all the user Hyprland Lua configs in ~/.config/hypr with the Oma defaults.
+
+oma-refresh-config hypr/.luarc.json
+oma-refresh-config hypr/autostart.lua
+oma-refresh-config hypr/bindings.lua
+oma-refresh-config hypr/input.lua
+oma-refresh-config hypr/looknfeel.lua
+oma-refresh-config hypr/hyprland.lua
+oma-refresh-config hypr/monitors.lua
+bash "$OMA_PATH/install/config/oma-toggles.sh"
+bash "$OMA_PATH/install/config/detect-keyboard-layout.sh"

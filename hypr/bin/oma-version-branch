@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# oma:summary=Print the current Oma git branch
+
+echo $(git -C "$OMA_PATH" rev-parse --abbrev-ref HEAD)

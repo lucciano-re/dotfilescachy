@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# oma:summary=Check if a toggle is enabled (flag file exists)
+# oma:args=<flag-name>
+
+[[ -f "$HOME/.local/state/oma/toggles/$1" ]]

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# oma:summary=Launch the Oma audio controls TUI (provided by wiremix).
+
+oma-launch-or-focus-tui wiremix

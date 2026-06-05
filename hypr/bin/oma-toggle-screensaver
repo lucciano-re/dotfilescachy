@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# oma:summary=Toggle screensaver availability
+
+oma-toggle \
+  --enabled-notification "󱄄   Screensaver disabled" \
+  --disabled-notification "󱄄   Screensaver enabled" \
+  screensaver-off

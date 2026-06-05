@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# oma:summary=Cache background switcher thumbnails for the current theme
+
+theme_name=$(cat "$HOME/.config/oma/current/theme.name" 2>/dev/null)
+
+oma-menu-images \
+  --cache-only \
+  "$HOME/.config/oma/current/theme/backgrounds" \
+  "$HOME/.config/oma/backgrounds/$theme_name"

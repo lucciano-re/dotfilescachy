@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# oma:summary=Edit, set, or reset screensaver branding
+# oma:group=branding
+# oma:name=screensaver
+# oma:args=<image|text|reset>
+# oma:examples=oma branding screensaver image | oma branding screensaver text | oma branding screensaver reset
+
+set -euo pipefail
+
+SOURCE_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}"
+
+case "${1:-}" in
+image)
+  image=$(oma-menu-file "Pick png/svg from $SOURCE_DIR" "${SOURCE_DIR}" "svg png")
+  if [[ -n $image ]] && oma-transcode-ascii "$image" ~/.config/oma/branding/screensaver.txt; then
+    oma-launch-screensaver force >/dev/null 2>&1
+  fi
+  ;;
+text)
+  oma-launch-editor ~/.config/oma/branding/screensaver.txt >/dev/null 2>&1 && oma-launch-screensaver force >/dev/null 2>&1
+  ;;
+reset)
+  cp "$OMA_PATH/logo.txt" ~/.config/oma/branding/screensaver.txt && oma-launch-screensaver force >/dev/null 2>&1
+  ;;
+*)
+  echo "Usage: oma-branding-screensaver <image|text|reset>" >&2
+  exit 1
+  ;;
+esac

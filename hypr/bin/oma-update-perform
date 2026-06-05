@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# oma:summary=Run the full Oma update pipeline
+# oma:requires-sudo=true
+
+set -e
+
+# Ensure screensaver/sleep doesn't set in during updates
+hyprctl dispatch 'hl.dsp.window.tag({ tag = "+noidle" })' &>/dev/null || hyprctl dispatch tagwindow +noidle &>/dev/null || true
+
+# Perform all update steps
+oma-update-keyring
+oma-update-available-reset
+oma-update-system-pkgs
+oma-migrate
+oma-update-aur-pkgs
+oma-update-orphan-pkgs
+oma-hook post-update
+
+oma-update-analyze-logs
+
+oma-update-restart
+
+# Re-enable screensaver/sleep after updates
+hyprctl dispatch 'hl.dsp.window.tag({ tag = "-noidle" })' &>/dev/null || hyprctl dispatch tagwindow -- -noidle &>/dev/null || true

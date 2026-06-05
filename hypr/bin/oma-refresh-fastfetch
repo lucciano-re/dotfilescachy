@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# oma:summary=Overwrite the user config for fastfetch with the Oma default.
+
+oma-refresh-config fastfetch/config.jsonc

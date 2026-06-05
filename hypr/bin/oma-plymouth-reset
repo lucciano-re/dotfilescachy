@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# oma:summary=Restore the default Oma Plymouth boot theme and SDDM login screen
+# oma:requires-sudo=true
+
+theme_dir="/usr/share/plymouth/themes/oma"
+
+sudo find ~/oma/default/plymouth -maxdepth 1 -type f -exec cp -t "$theme_dir/" {} +
+sudo plymouth-set-default-theme oma
+
+if oma-cmd-present limine-mkinitcpio; then
+  sudo limine-mkinitcpio
+else
+  sudo mkinitcpio -P
+fi
+
+oma-refresh-sddm

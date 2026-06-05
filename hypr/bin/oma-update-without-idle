@@ -1,0 +1,4 @@
+#!/bin/bash
+
+# oma:summary=No-op now that oma-update-perform is responsible for idle management.
+# oma:hidden=true

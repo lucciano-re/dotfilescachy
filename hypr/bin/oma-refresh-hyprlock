@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# oma:summary=Overwrite the user config for hyprlock with the Oma default.
+
+oma-refresh-config hypr/hyprlock.conf

@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# oma:summary=Install Helix and configure it to use the current Oma theme
+
+echo "Installing Helix..."
+oma-pkg-add helix
+
+mkdir -p ~/.config/helix/themes
+
+# Symlink the rendered Oma theme so Helix tracks the active theme
+ln -sf ~/.config/oma/current/theme/helix.toml ~/.config/helix/themes/oma.toml
+
+# Only seed a config.toml if the user does not already have one
+if [[ ! -f ~/.config/helix/config.toml ]]; then
+  cat >~/.config/helix/config.toml <<'EOF'
+theme = "oma"
+EOF
+fi
+
+# Ensure the symlink target exists for users whose current theme predates this template
+if [[ ! -e ~/.config/oma/current/theme/helix.toml ]]; then
+  oma-theme-refresh
+fi
+
+# Arch-based distros ship Helix as 'helix' rather than the upstream 'hx'.
+if ! grep -q '^alias hx="helix"' ~/.bashrc 2>/dev/null; then
+  echo 'alias hx="helix"' >>~/.bashrc
+fi

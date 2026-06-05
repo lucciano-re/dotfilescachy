@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# oma:summary=Reload btop configuration (used by the Oma theme switching).
+
+pkill -SIGUSR2 btop

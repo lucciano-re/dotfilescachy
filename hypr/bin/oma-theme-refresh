@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# oma:summary=Refresh the current theme from its templates.
+
+THEME_NAME_PATH="$HOME/.config/oma/current/theme.name"
+
+if [[ -f $THEME_NAME_PATH ]]; then
+  OMA_THEME_SKIP_BACKGROUND=1 oma-theme-set "$(cat $THEME_NAME_PATH)"
+fi

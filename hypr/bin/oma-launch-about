@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# oma:summary=Launch the fastfetch TUI that gives information about the current system.
+
+exec oma-launch-or-focus-tui "bash -c 'fastfetch; read -n 1 -s'"

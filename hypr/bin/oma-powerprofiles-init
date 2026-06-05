@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# oma:summary=Set the correct power profile on boot based on current AC/battery state.
+
+if oma-battery-present && ! oma-ac-present; then
+  oma-powerprofiles-set battery
+else
+  oma-powerprofiles-set ac
+fi

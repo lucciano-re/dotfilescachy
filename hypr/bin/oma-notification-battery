@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# oma:summary=Show the current battery status notification
+
+oma-notification-send -g 󰁹 -u low "$(oma-battery-status)"

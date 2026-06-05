@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# oma:summary=Install Zed Editor and configure it with the current Oma theme
+
+echo "Installing Zed Editor..."
+oma-pkg-add zed omazed
+
+# Apply Oma theme to Zed
+omazed setup
+
+setsid gtk-launch dev.zed.Zed

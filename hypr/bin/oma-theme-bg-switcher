@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# oma:summary=Open the Oma background switcher
+# oma:group=theme
+# oma:name=bg-switcher
+# oma:aliases=oma background
+
+OMA_PATH=${OMA_PATH:-$HOME/oma}
+theme_name=$(cat "$HOME/.config/oma/current/theme.name" 2>/dev/null)
+current_background=$(readlink -f "$HOME/.config/oma/current/background" 2>/dev/null)
+
+oma-menu-images \
+  --selected "$current_background" \
+  "$HOME/.config/oma/current/theme/backgrounds" \
+  "$HOME/.config/oma/backgrounds/$theme_name"

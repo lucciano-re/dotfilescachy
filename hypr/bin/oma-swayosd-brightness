@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# oma:summary=Display brightness level using SwayOSD on the current monitor.
+# oma:args=<0-100>
+# oma:examples=oma swayosd brightness 0 | oma swayosd brightness 50 | oma swayosd brightness 100
+
+percent="$1"
+
+progress="$(awk -v p="$percent" 'BEGIN{printf "%.2f", p/100}')"
+[[ $progress == "0.00" ]] && progress="0.01"
+
+oma-swayosd-client \
+  --custom-icon display-brightness-symbolic \
+  --custom-progress "$progress" \
+  --custom-progress-text "$(printf '%3d%%' "$percent")"

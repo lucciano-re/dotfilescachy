@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# oma:summary=Show the current weather notification
+
+oma-notification-send -g $(oma-weather-icon) -u low "$(oma-weather-status)"

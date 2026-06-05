@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# oma:summary=Launch a terminal in the active terminal's current directory
+# oma:args=[command...]
+
+exec setsid uwsm-app -- xdg-terminal-exec --dir="$(oma-cmd-terminal-cwd)" "$@"

@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# oma:summary=Log out after closing application windows
+# oma:examples=oma logout | oma system logout
+# oma:aliases=oma logout
+
+nohup bash -c "sleep 2 && uwsm stop" >/dev/null 2>&1 &
+
+# Now close all windows
+oma-hyprland-window-close-all
+sleep 1 # Allow apps like Chrome to shutdown correctly

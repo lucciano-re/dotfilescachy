@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# oma:summary=Set Hyprland, Hyprlock, Mako, and Walker corners to sharp or round
+# oma:args=<sharp|round>
+# oma:examples=oma style corners round | oma style corners sharp
+
+if [[ $1 != "sharp" && $1 != "round" ]]; then
+  echo "Usage: oma-style-corners <sharp|round>"
+  exit 1
+fi
+
+oma-style-corners-hyprland "$1"
+oma-style-corners-hyprlock "$1"
+oma-style-corners-mako "$1"
+oma-style-corners-walker "$1"
+
+case $1 in
+  sharp) oma-notification-send "Sharp corners enabled" -g 󰝣 ;;
+  round) oma-notification-send "Round corners enabled" -g 󰘇 ;;
+esac
